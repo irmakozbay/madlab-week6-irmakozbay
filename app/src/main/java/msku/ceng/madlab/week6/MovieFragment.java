@@ -3,6 +3,7 @@ package msku.ceng.madlab.week6;
 import android.content.Context;
 import android.os.Bundle;
 
+import androidx.annotation.NonNull;
 import androidx.fragment.app.Fragment;
 import androidx.recyclerview.widget.GridLayoutManager;
 import androidx.recyclerview.widget.LinearLayoutManager;
@@ -12,14 +13,19 @@ import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
 
-import msku.ceng.madlab.week6.placeholder.PlaceholderContent;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.List;
+
+
 
 /**
  * A fragment representing a list of Items.
  */
 public class MovieFragment extends Fragment {
+    List<Movie> movies = new ArrayList<>();
 
-    OnMovieSelected listener;
+    MovieFragment.OnMovieSelected listener;
 
     // TODO: Customize parameter argument names
     private static final String ARG_COLUMN_COUNT = "column-count";
@@ -50,6 +56,23 @@ public class MovieFragment extends Fragment {
         if (getArguments() != null) {
             mColumnCount = getArguments().getInt(ARG_COLUMN_COUNT);
         }
+        movies.add(new Movie("The Shawshank Redemption","Frank Darabont",1994,
+                Arrays.asList(new String[]{"Tim Robbins", "Morgan Freeman", "Bob Gunton"}),
+                "Two imprisoned men bond over a number of years, " +
+                        "finding solace and eventual redemption through acts of common decency."));
+        movies.add(new Movie("The Godfather","Francis Ford Coppola",1972,
+                Arrays.asList(new String[]{"Marlon Brando", "Al Pacino", " James Caan"}),
+                "The aging patriarch of an organized crime dynasty transfers control of his "
+                        +
+                        "clandestine empire to his reluctant son."));
+        movies.add(new Movie(
+                "Pulp Fiction",
+                "Quentin Tarantino",
+                1994,
+                Arrays.asList("John Travolta", "Uma Thurman", "Samuel L. Jackson"),
+                "The aging patriarch of an organized crime dynasty transfers control of his clandestine empire to his reluctant son."
+        ));
+
     }
 
     @Override
@@ -66,9 +89,16 @@ public class MovieFragment extends Fragment {
             } else {
                 recyclerView.setLayoutManager(new GridLayoutManager(context, mColumnCount));
             }
-            recyclerView.setAdapter(new MyMovieRecyclerViewAdapter(PlaceholderContent.ITEMS));
+            recyclerView.setAdapter(new MyMovieRecyclerViewAdapter(movies, listener));
         }
         return view;
+    }
+    @Override
+    public void onAttach(@NonNull Context context) {
+        super.onAttach(context);
+        if(context instanceof MovieFragment.OnMovieSelected){
+            listener = (MovieFragment.OnMovieSelected) context;
+        }
     }
 
     @Override
@@ -77,8 +107,7 @@ public class MovieFragment extends Fragment {
         listener = null;
     }
 
-    public  interface OnMovieSelected{
+    public interface OnMovieSelected{
         void movieSelected(Movie movie);
-
     }
 }
